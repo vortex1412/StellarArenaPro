@@ -531,6 +531,15 @@ def run_wave_survival(screen, clock, assets, stars, fx, sfx, db, settings, cfg):
                         e.take_damage(m.damage, fx, sfx, source_ship=p1)
                         fx.add_shockwave(m.x, m.y, ORANGE, 75)
                         sfx.play("explosion")
+                        if e.health <= 0:
+                            score += 500 if isinstance(e, BossShip) else 100
+                            fx.add_shockwave(e.x, e.y, CYAN, 160 if isinstance(e, BossShip) else 95)
+                            fx.add_particles(e.x, e.y, ORANGE, 34, (2, 8))
+                            powerups.append(PowerUp(fonts, e.x, e.y))
+                            if isinstance(e, BossShip):
+                                unlock_achievement(db, "wave_5", lambda a: (fx.add_achievement_toast(a), sfx.play("achievement")))
+                                boss = None
+                            enemies.remove(e)
                         missiles.remove(m)
                         break
 
