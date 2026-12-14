@@ -1,1 +1,0 @@
-print("VORTEX IS BACK")
